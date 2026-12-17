@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* =============================================================
+   THEME  —  the only place colours, fonts and patterns are defined.
+
+   Every colour below becomes a Tailwind class automatically:
+     --color-brand  ->  text-brand, bg-brand, border-brand, shadow-brand/40 ...
+     --color-paper  ->  bg-paper ...
+     --font-hand    ->  font-hand
+
+   To re-colour the whole site, change the hex values here.
+   ============================================================= */
+@theme {
+  /* Vivid accents */
+  --color-brand: #2ee66b;        /* neon green: name, links, highlights (on dark) */
+  --color-brand-deep: #0a8a44;   /* darker green, readable on light backgrounds */
+  --color-accent: #ff5a36;       /* coral, like the notebook rings */
+  --color-sun: #ffc531;          /* yellow: code strings in Skills */
+  --color-react: #3fd9ff;        /* cyan: React icon */
+
+  /* Dark sections */
+  --color-page: #212121;         /* dark section background */
+  --color-surface: #171717;      /* cards, navbar, form */
+  --color-line: #9ca3af;         /* borders on dark */
+  --color-muted: #d1d5db;        /* secondary text on dark */
+  --color-subtle: #9ca3af;       /* tertiary text on dark */
+
+  /* Light sections (notebook paper) */
+  --color-paper: #e9e9e6;        /* light grey section background */
+  --color-paper-card: #f6f6f3;   /* notebook page */
+  --color-ink: #1d1d1b;          /* text on light */
+  --color-ink-soft: #55554f;     /* secondary text on light */
+  --color-dot: #b4b4ac;          /* notebook dots */
+  --color-grid: #d2d2cc;         /* graph-paper lines */
+  --color-pen: #2747c9;          /* blue ink for handwritten remarks */
+
+  /* Skills "code editor" window */
+  --color-editor: #0e1414;
+  --color-editor-bar: #1b201e;
+  --color-editor-border: #1f6b3a;
+  --color-dot-red: #ff5f57;
+  --color-dot-yellow: #febc2e;
+  --color-dot-green: #28c840;
+
+  /* Fonts (loaded in src/app/layout.jsx) */
+  --font-hand: var(--font-caveat), cursive;
+
+  /* One-time entrance animation: class "animate-rise" */
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* One-time swing of the hanging ID card: class "animate-swing" */
+  --animate-swing: swing 2.4s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+  @keyframes swing {
+    0% { transform: rotate(7deg); }
+    30% { transform: rotate(-4deg); }
+    55% { transform: rotate(2deg); }
+    78% { transform: rotate(-1deg); }
+    100% { transform: rotate(0deg); }
+  }
+}
+
+/* =============================================================
+   PAPER PATTERNS  —  use them like any class: bg-dots, bg-grid, bg-rings
+   (pure CSS gradients: no image files to download, no JavaScript)
+   ============================================================= */
+
+/* Dot-grid notebook paper */
+@utility bg-dots {
+  background-image: radial-gradient(var(--color-dot) 1.2px, transparent 1.6px);
+  background-size: 18px 18px;
+}
+
+/* Graph-paper lines */
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Column of coral spiral-binding rings */
+@utility bg-rings {
+  background-image: radial-gradient(circle, transparent 0 5px, var(--color-accent) 5.5px 9px, transparent 9.5px);
+  background-size: 22px 30px;
+  background-repeat: repeat-y;
+  background-position: center top;
+}
+
+/* Faint dots for dark cards (Projects preview) */
+@utility bg-dots-dark {
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+/* Faint graph lines for dark sections (Contact) */
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}

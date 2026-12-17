@@ -1,12 +1,24 @@
-import React from 'react'
+import Section from "@/components/common/Section";
+import { about } from "@/data/site";
 
-const About = () => {
-    return (
-        <div className='mt-18 lg:w-[55%] mx-auto lg:text-center lg:flex lg:flex-col lg:items-center lg:justify-center lg:gap-4 md:w-[70%] sm:w-[90%] w-[95%]'>
-            <h3 className='font-semibold md:text-xl'><span className='text-[#78b86a] font-light font-[caveat]'>&lt;h3&gt;</span> About <span className='text-[#78b86a] font-light font-[caveat] '>&lt;/h3&gt;</span></h3>
-            <p className='font-light text-justify tracking-tight md:text-lg'>I’m a web developer who enjoys turning ideas into reliable, user-friendly websites. I care about writing clean code, making things run smoothly, and keeping the experience simple for everyone. I'm always looking for ways to build better, more thoughtful solutions.</p>
-        </div>
-    )
+// Light section styled like a dot-grid notebook page with spiral rings.
+export default function About() {
+  return (
+    <Section
+      id="about"
+      variant="light"
+      eyebrow="about"
+      heading="A bit about me"
+      intro="Developer by trade, problem-solver by habit."
+    >
+      <div className="relative rounded-2xl bg-paper-card bg-dots py-8 pr-6 pl-16 shadow-xl shadow-ink/10 md:py-10 md:pr-10 md:pl-20">
+        {/* Spiral rings + margin line (decoration only) */}
+        <div className="bg-rings absolute top-6 bottom-6 left-3 w-6" aria-hidden="true" />
+        <div className="absolute top-4 bottom-4 left-12 w-px bg-ink/60" aria-hidden="true" />
+        <div className="absolute top-6 right-6 left-10 h-px bg-ink/60" aria-hidden="true" />
+
+        <p className="md:text-justify tracking-tight md:text-lg">{about}</p>
+      </div>
+    </Section>
+  );
 }
-
-export default About;

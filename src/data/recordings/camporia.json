@@ -1,0 +1,35 @@
+{
+  "url": "https://camporia-38xz.onrender.com",
+  "steps": [
+    {
+      "src": "/projects/camporia/01.webp",
+      "label": "Pick a destination",
+      "x": 68.79,
+      "y": 49.98
+    },
+    {
+      "src": "/projects/camporia/02.webp",
+      "label": "Choose a campsite",
+      "x": 36.34,
+      "y": 49.98
+    },
+    {
+      "src": "/projects/camporia/03.webp",
+      "label": "Hit “Book now”",
+      "x": 80.94,
+      "y": 51.75
+    },
+    {
+      "src": "/projects/camporia/04.webp",
+      "label": "Log in",
+      "x": 50,
+      "y": 49.96
+    },
+    {
+      "src": "/projects/camporia/05.webp",
+      "label": "Confirm & pay",
+      "x": 78.91,
+      "y": 74.78
+    }
+  ]
+}
